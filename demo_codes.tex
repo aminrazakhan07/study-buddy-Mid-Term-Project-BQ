@@ -1,0 +1,44 @@
+st.markdown(
+    """
+    <style>
+    /* 1. Title ka size */
+    .study-buddy-title {
+        font-size: 4.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 0.5rem;
+    }
+
+    /* 2. File uploader ka label aur box */
+    [data-testid="stFileUploader"] label p {
+        font-size: 1.5rem !important;
+        font-weight: 600 !important;
+    }
+    [data-testid="stFileUploader"] section {
+        padding: 2rem !important;
+    }
+
+    /* 3. Text area ka label aur andar ka text */
+    [data-testid="stTextArea"] label p {
+        font-size: 1.3rem !important;
+        font-weight: 600 !important;
+    }
+    [data-testid="stTextArea"] textarea {
+        font-size: 1.1rem !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown('<div class="study-buddy-title">Study Buddy</div>', unsafe_allow_html=True)
+
+file = st.file_uploader("Apne notes upload karein", type=["pdf", "txt"])
+
+if file:
+    text = read_file(file)
+    if text:
+        st.success(f"File parh li gayi. Huroof: {len(text)}")
+        st.text_area("Text ka namoona", text[:2000], height=300)
+    else:
+        st.error("Text nahin mila. Shayad ye scan ki hui PDF hai.")
